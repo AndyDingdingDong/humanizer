@@ -15,6 +15,7 @@ Use this file only after `SKILL.md` has chosen the English scene. These are edit
 Change a passage when the reader has to work around the wording.
 
 - A contrast such as "not just X, but Y" when the first half invents a position nobody took. Keep a real correction.
+- A paired frame such as "What you can see is... What you cannot see is..." or "What this does is... What this does not do is...". State each fact directly unless the contrast itself is the point.
 - A closer that only repeats the paragraph: "That's the real win.", "Let that sink in.", "Overall,".
 - A staged opener: "Here's the thing.", "Let's dive in.", "I'm thrilled to announce".
 - An objection nobody raised: "I'm not saying...", "Don't get me wrong...".

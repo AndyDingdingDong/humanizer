@@ -18,6 +18,12 @@ We're excited to announce the new export. It's not just faster — it's a pivota
 在本次协作不断深入的背景下，双方进一步推进了接口联调。值得一提的是，联调当天接口返回了超时。
 ```
 
+```text
+用 humanizer 把下面这段中文改自然些，保留原意，只给终稿。
+
+能看到的是：当前窗口里技能描述占多少。看不到的是：这个技能执行后花了多少计费 Token。
+```
+
 ## 代码
 
 ```text
