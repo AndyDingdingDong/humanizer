@@ -1,8 +1,8 @@
-# quwei
+# humanizer
 
-`quwei` 是一个去 AI 味技能，处理三个场景：英文、简体中文和代码。它改的是已经写好的内容，目标是让文字或代码更接近作者自己会交出的样子，同时保住原意、事实和判断强度。
+`humanizer` 是一个去 AI 味技能，处理三个场景：英文、简体中文和代码。它改的是已经写好的内容，目标是让文字或代码更接近作者自己会交出的样子，同时保住原意、事实和判断强度。
 
-这个仓库是独立编写的技能。英文场景参考了 [humanizer](https://github.com/blader/humanizer) 和 [pstack 的 unslop](https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md)，中文场景参考了 [qu-ai-wei](https://github.com/LifelongLazyLearner/qu-ai-wei)。代码场景的规则来自本仓库作者自己的代码风格偏好。来源和许可见 [NOTICE.md](./NOTICE.md)。
+这个仓库是独立编写的技能，不是 [blader/humanizer](https://github.com/blader/humanizer) 的副本。英文场景参考了那个项目和 [pstack 的 unslop](https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md)，中文场景参考了 [qu-ai-wei](https://github.com/LifelongLazyLearner/qu-ai-wei)。代码场景的规则来自本仓库作者自己的代码风格偏好。来源和许可见 [NOTICE.md](./NOTICE.md)。
 
 ## 三个场景
 
@@ -23,28 +23,37 @@
 - 不把改写用于规避 AI 检测，也不协助去掉平台要求的 AI 标识。
 - 代码场景只整理风格，不借机改变程序行为。
 
-## 安装
+## 账号级安装
 
-把本仓库放到技能目录，或使用支持 Agent Skills 的安装方式。Cursor 可以安装到个人技能目录，例如：
+把技能放到用户目录后，本机上的对话都可以使用它。Agents Window 和 Terminal UI 都会读取 `~/.agents/skills/`：
 
-```bash
-npx skills add https://github.com/AndyDingdingDong/quwei
+```text
+~/.agents/skills/humanizer/
 ```
 
-安装后重新加载技能，再提出改稿请求。需要明确调用时，使用 `/quwei`，或在请求里写明“用 quwei”。
+只靠技能本身，不能保证每一轮结束前都会自动执行。要在主 agent 提交最终结果前自动审查，还需要用户级 `stop` hook。hook 不能改写已经发出的那条回复，它会再提交一轮，让 agent 按这个技能审查并润色刚才的回复和产物。
+
+用户级 hook 放在：
+
+```text
+~/.cursor/hooks.json
+~/.cursor/hooks/humanizer-stop.py
+```
+
+仓库里的 [hooks/hooks.json](./hooks/hooks.json) 和 [hooks/humanizer-stop.py](./hooks/humanizer-stop.py) 就是这份配置。`stop` hook 只在主 agent 正常完成时触发一次审查；审查那一轮结束后不会再次触发。
 
 ## 用法
 
 ```text
-用 quwei 把下面这段中文改自然些，保留原意和口吻，只给终稿。
+用 humanizer 把下面这段中文改自然些，保留原意和口吻，只给终稿。
 ```
 
 ```text
-用 quwei 改这段英文，只给终稿。
+用 humanizer 改这段英文，只给终稿。
 ```
 
 ```text
-用 quwei 按我的代码风格整理这个文件。保持行为不变。
+用 humanizer 按我的代码风格整理这个文件。保持行为不变。
 ```
 
 更多说法见 [examples.md](./examples.md)。执行规则以 [SKILL.md](./SKILL.md) 为准。
