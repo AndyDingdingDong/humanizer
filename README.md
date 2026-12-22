@@ -31,16 +31,15 @@
 ~/.agents/skills/humanizer/
 ```
 
-只靠技能本身，不能保证每一轮结束前都会自动执行。要在主 agent 提交最终结果前自动审查，还需要用户级 `stop` hook。hook 不能改写已经发出的那条回复，它会再提交一轮，让 agent 按这个技能审查并润色刚才的回复和产物。
+每次最终回复前，由始终生效的用户规则主动调用这个技能。审查在当前这一轮里完成，然后只提交一次结果。
 
-用户级 hook 放在：
+把仓库里的规则复制到：
 
 ```text
-~/.cursor/hooks.json
-~/.cursor/hooks/humanizer-stop.py
+~/.cursor/rules/humanizer-before-reply.mdc
 ```
 
-仓库里的 [hooks/hooks.json](./hooks/hooks.json) 和 [hooks/humanizer-stop.py](./hooks/humanizer-stop.py) 就是这份配置。`stop` hook 只在主 agent 正常完成时触发一次审查；审查那一轮结束后不会再次触发。
+规则原文在 [rules/humanizer-before-reply.mdc](./rules/humanizer-before-reply.mdc)。
 
 ## 用法
 
