@@ -23,13 +23,13 @@
 
 ## 全局规则
 
-把规则放到用户目录后，本机上的对话从起草回复和改代码时就执行这些约束。
+日常写作、回复和改代码时，由全局规则直接执行三份场景文档里的约束条目。例子和改稿说明留在技能文档里。用户点名整理某段已有内容时，再运行这个技能。
 
-Agents Window 读取：
+Agents Window 要让规则对每个项目生效，把下面两份规则正文贴进 Customize 的 User Rules：
 
 ```text
-~/.cursor/rules/humanizer.mdc
-~/.cursor/rules/humanizer-code.mdc
+rules/humanizer.mdc
+rules/humanizer-code.mdc
 ```
 
 Terminal UI 读取：
@@ -42,7 +42,7 @@ Terminal UI 读取：
 
 规则原文在 [rules/](./rules/)。
 
-技能本身仍可安装到：
+技能安装到：
 
 ```text
 ~/.agents/skills/humanizer/
