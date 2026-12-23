@@ -2,8 +2,6 @@
 
 `humanizer` 处理三个场景：英文、简体中文和代码。日常写作、回复和改代码时，由全局规则直接执行这些约束。用户点名整理某段已有内容时，再运行这个技能。
 
-这个仓库是独立编写的，不是 [blader/humanizer](https://github.com/blader/humanizer) 的副本。英文场景参考了那个项目和 [pstack 的 unslop](https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md)，中文场景参考了 [qu-ai-wei](https://github.com/LifelongLazyLearner/qu-ai-wei)。代码场景的规则来自本仓库作者自己的代码风格偏好，并吸收了 [Karpathy 准则](https://github.com/multica-ai/andrej-karpathy-skills) 里针对常见编码失误的四条约束。来源和许可见 [NOTICE.md](./NOTICE.md)。
-
 ## 三个场景
 
 | 场景 | 处理什么 | 规则在哪里 |
@@ -72,10 +70,10 @@ Terminal UI 读取：
 
 代码场景目前收录了这些偏好：
 
-- 先想清楚再写，假设说出来，不清楚就问。
-- 只写这次请求需要的最少代码。
-- 只改该改的地方，不顺手重构旁边的代码。
-- 先把完成标准写成能检查的结果，再动手。
+- 编码前思考：明确说明假设，呈现权衡。
+- 简洁优先：用最少的代码解决问题，不要过度推测。
+- 精准修改：只碰必须碰的，只清理自己造成的混乱。
+- 目标驱动执行：定义成功标准，循环验证直到达成。
 - 公开接口使用 NumPy 风格 docstring，写清功能、入参、返回值和约束。
 - 长逻辑段使用中文块注释，说明原因和产出，不复述下一行代码。
 - 每个函数只接受一种入参形态，并行序列必须等长同序。
