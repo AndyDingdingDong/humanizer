@@ -1,24 +1,15 @@
 ---
 name: humanizer
 description: |
-  Reviews and rewrites English, Simplified Chinese, or code to remove AI-sounding patterns while preserving meaning, facts, and the author's voice. Use when the user asks to 去 AI 味, humanize, unslop, 改自然些, or clean up code to match the author's style, and before submitting the final reply of a turn. Do not use for translation, writing from scratch, Traditional Chinese, or disguising AI-assisted text.
+  Reviews and rewrites English, Simplified Chinese, or code to remove AI-sounding patterns while preserving meaning, facts, and the author's voice. Use when the user asks to 去 AI 味, humanize, unslop, 改自然些, or clean up code to match the author's style. Do not use for translation, writing from scratch, Traditional Chinese, or disguising AI-assisted text.
+disable-model-invocation: true
 ---
 
 # humanizer
 
 把已经写好的内容改得更像作者自己会交出的样子。先判断场景，再只改这个场景需要改的地方。
 
-## 最终回复前审查
-
-在向用户提交最终回复前，于当前这一轮里按下面做：
-
-1. 先读取本技能和对应场景的参考文件，再审查即将提交的结果，包括给用户的回复，以及这一轮写出或改过的、会交给用户的产物。
-2. 回复按对应语言场景润色。中文回复要检查“能看到的是 / 看不到的是”“不是……而是……”这类对举。产物里的说明文字按语言场景处理，代码按代码场景处理。
-3. 不重新做原任务，不扩大范围，不开始新的调查。
-4. 需要改文件时，只改这一轮已经交给用户的产物。
-5. 然后只提交一次润色后的回复。如果回复和产物都已经合适，直接给出原来的最终回复。不要另开一轮，也不要复述审查过程。
-
-普通的“去 AI 味”请求仍按下面的场景规则处理用户给出的文本或文件。
+日常写作、回复和改代码时的文风与代码约束，由全局规则直接执行。这个技能只在用户点名时运行，用来整理用户给出的文本、文件或代码。
 
 ## 先选场景
 
@@ -60,13 +51,12 @@ description: |
 - 用户要求说明改动：先给终稿，再用几句话说明最要紧的修改。
 - 用户只要检查、不要改：指出值得改的地方和原因，不改文件。
 - 用户点名要改某个文件：先完整读当前文件，只改被授权的部分。只提到路径，不等于授权写入。
-- 最终回复前审查：提交润色后的最终回复；改过的产物直接更新，不另写一份审查报告，除非发现了必须告诉用户的事实问题。
 
-没有需要改的地方时，返回原文，并说明无需改写。最终回复前审查遇到这种情况时，保留原来的最终回复。
+没有需要改的地方时，返回原文，并说明无需改写。
 
 ## 边界
 
 - 不翻译，不新写一篇文章，不替作者增加观点。
 - 不根据文风判断作者是谁，也不判断文字是不是 AI 写的。
 - 不因为获得了改写授权，就改掉已经合适的段落。
-- 代码场景只整理风格、注释和明显冗余，不借机改行为、补功能或重写架构。
+- 代码场景在用户只要求整理风格时，只整理风格、注释和明显冗余，不借机改行为、补功能或重写架构。
